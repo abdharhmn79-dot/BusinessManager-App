@@ -356,10 +356,45 @@ class ExportHelper {
       font-weight: 700;
       cursor: pointer;
     }
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
     @media print {
-      body { background: #FFF; padding: 0; }
-      .page { border: none; border-radius: 0; padding: 12px; }
-      .print-bar { display: none; }
+      body {
+        background: #FFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .page {
+        max-width: 100% !important;
+        width: 100% !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 4px !important;
+        box-shadow: none !important;
+      }
+      .print-bar { display: none !important; }
+      .header { padding-bottom: 10px; margin-bottom: 12px; }
+      .report-title { padding: 8px 12px; margin-bottom: 12px; font-size: 14px; }
+      .grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-bottom: 14px !important;
+      }
+      .kpi { padding: 8px 10px !important; border-radius: 8px !important; }
+      .kpi .label { font-size: 10.5px !important; }
+      .kpi .val { font-size: 13.5px !important; white-space: nowrap !important; }
+      h2 { font-size: 13.5px !important; margin: 14px 0 8px 0 !important; }
+      table { font-size: 11px !important; }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid; page-break-inside: avoid; }
+      th { padding: 6px 7px !important; white-space: nowrap !important; }
+      td { padding: 5px 7px !important; }
+      td:first-child, .amt-red, .amt-green, .amt-navy { white-space: nowrap !important; }
+      .footer { margin-top: 16px; padding-top: 10px; font-size: 11px; }
     }
   </style>
 </head>
